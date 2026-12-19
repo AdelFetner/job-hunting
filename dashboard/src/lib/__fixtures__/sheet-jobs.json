@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "jobs": [
+    {
+      "id": "a1b2c3d4e5",
+      "tier": "top",
+      "rank": "94",
+      "url": "https://boards.example.test/acme/1",
+      "company": "Acme",
+      "title": "Senior Platform Engineer",
+      "location": "Remote, LATAM",
+      "status": "triaged",
+      "score": "4.6",
+      "decision": "apply",
+      "posted": "2026-11-20",
+      "notes": "triage PASS 4.6: strong fit",
+      "recorded_by": "pc",
+      "applied_on": "",
+      "followup_due": ""
+    },
+    {
+      "id": "f6a7b8c9d0",
+      "tier": "high",
+      "rank": 81,
+      "url": "https://boards.example.test/globex/7",
+      "company": "Globex",
+      "title": "Backend Engineer",
+      "score": 4.2,
+      "status": "found"
+    },
+    {
+      "id": "0e1f2a3b4c",
+      "tier": "ignore",
+      "rank": "",
+      "url": "https://boards.example.test/initech/3",
+      "company": "Initech",
+      "title": "<script>alert('x')</script> Staff Engineer",
+      "location": "Austin",
+      "status": "skipped",
+      "score": "",
+      "decision": "",
+      "posted": "2026-11-18",
+      "notes": "triage FAIL 1.0: onsite only"
+    },
+    "not a row",
+    null
+  ]
+}

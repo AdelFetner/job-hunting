@@ -1,0 +1,22 @@
+# Local runtime & vendor
+vendor/
+.scan-root/
+data/
+__pycache__/
+*.pyc
+.superpowers/
+
+# Personal candidate files (copy from *.example.* and keep out of git)
+/profile.md
+/voice.md
+/cv/*.pdf
+/cv/*.tex
+/cv/variants/
+/drafts/
+/jobs/jobs.csv
+
+# Dashboard build artifacts
+dashboard/node_modules/
+dashboard/.next/
+dashboard/next-env.d.ts
+dashboard/smoke-out/

@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "control": {
+    "enabled": "no",
+    "cap_low": "25",
+    "cap_mid": 15,
+    "per_hour": "6",
+    "window": "09:00 a 20:00",
+    "wave": "",
+    "wave_n": ""
+  }
+}

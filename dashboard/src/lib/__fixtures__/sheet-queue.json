@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "queue": [
+    {
+      "ts": "2026-11-27T10:15:00-03:00",
+      "id": "a1b2c3d4e5",
+      "company": "Acme",
+      "title": "Senior Platform Engineer",
+      "url": "https://boards.example.test/acme/1",
+      "reason": "unknown required field",
+      "detail": "Field: Why do you want to work at Acme?",
+      "options": "",
+      "decision": ""
+    },
+    {
+      "ts": "2026-11-27T10:40:00-03:00",
+      "id": "f6a7b8c9d0",
+      "company": "Globex",
+      "title": "Backend Engineer",
+      "reason": "captcha",
+      "ignored_extra": "dropped"
+    }
+  ]
+}

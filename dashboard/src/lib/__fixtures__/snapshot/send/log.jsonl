@@ -1,0 +1,5 @@
+{"ts": "2026-11-27T15:29:32", "id": "8269487d0d", "kind": "dry", "reason": "dry run", "detail": "plan: 6 fills, 1 uploads, note yes | real sends would queue: no confirmation signal for greenhouse"}
+{"ts": "2026-11-27T15:29:40", "id": "9bf09eb68a", "kind": "dry", "reason": "eligibility unclear", "detail": "possible unsupported region"}
+{"ts": "2026-11-27T15:30:13", "id": "f464cd02e1", "kind": "dry", "reason": "eligibility unclear", "detail": "possible unsupported country"}
+{"ts": "2026-11-27T15:30:38", "id": "f69ab36cca", "kind": "dry", "reason": "eligibility unclear", "detail": "possible unsupported country"}
+{"ts": "2026-11-27T15:30:44", "id": "c428a028b1", "kind": "dry", "reason": "platform account", "detail": "wellfound.com needs an account"}

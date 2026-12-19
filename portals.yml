@@ -1,0 +1,258 @@
+# Scan config for the zero-token scanner (vendor/career-ops scan.mjs, pinned, see VENDOR.md).
+# `python scripts/scan.py run` copies this file into .scan-root/portals.yml on every run.
+# Derived from vendor/career-ops/templates/portals.example.yml and trimmed. No `parser:` blocks,
+# no plugin config, no browser-driven sources: plain public HTTP/JSON only.
+#
+# Default title filter for full-stack, frontend, backend, and AI engineering roles.
+# Customize positive/negative/seniority_boost keywords to match your criteria.md.
+# No location_filter, salary_filter or employment_type_filter on purpose: unset means no constraint,
+# and the triage agent applies criteria.md later with the title/location/snippet in front of it.
+#
+# Keyword syntax (from the vendor template): plain entries match as case-insensitive substrings,
+# 2-3 letter entries match on word boundaries, `stem:x` must START a word, `word:x` is a whole word.
+
+# Postings older than this many days are skipped when the source reports a date. Sources without
+# a date are never skipped.
+max_posting_age_days: 45
+
+title_filter:
+  positive:
+    # Core
+    - "full stack"
+    - "fullstack"
+    - "full-stack"
+    - "front end"
+    - "frontend"
+    - "front-end"
+    - "software engineer"
+    - "stem:react"
+    - "next.js"
+    - "nextjs"
+    - "typescript"
+    - "stem:node"
+    - "ai engineer"
+    - "forward deployed"
+    # Additional role titles (product, founding, backend, Spanish titles)
+    - "software developer"
+    - "product engineer"
+    - "founding engineer"
+    - "ai developer"
+    - "backend"
+    - "back-end"
+    - "back end"
+    - "desarrollador"
+  negative:
+    - "sales"
+    - "account executive"
+    - "account manager"
+    - "recruiter"
+    - "recruiting"
+    - "talent acquisition"
+    - "marketing"
+    - "word:designer"
+    - "word:designers"
+    - "finance"
+    - "financial"
+    - "accountant"
+    - "payroll"
+    - "legal"
+    - "counsel"
+    - "paralegal"
+    - "support"
+    - "customer success"
+    - "business development"
+    - "technical writer"
+    - "word:intern"
+    - "word:interns"
+    - "internship"
+    - "data scientist"
+    - "mechanical"
+    - "hardware"
+    - "electrical"
+    - "firmware"
+    - "salesforce"
+    - "nurse"
+  seniority_boost:
+    - "senior"
+    - "ssr"
+    - "semi senior"
+    - "semi-senior"
+    - "staff"
+
+# ---------------------------------------------------------------------------------------------
+# Company boards (public ATS APIs). Each slug was checked live against the ATS public API on
+# 2026-11-26 and carried remote full-stack / AI / forward-deployed engineering titles:
+#   Greenhouse  https://boards-api.greenhouse.io/v1/boards/<slug>/jobs
+#   Ashby       https://api.ashbyhq.com/posting-api/job-board/<slug>
+# Add a board by copying one entry; `python scripts/scan.py run --company NAME` scans just one.
+# ---------------------------------------------------------------------------------------------
+tracked_companies:
+  - name: ElevenLabs
+    careers_url: https://jobs.ashbyhq.com/elevenlabs
+    notes: "Ashby. Remote full-stack and forward deployed engineers, an Argentina FDE role was listed."
+    enabled: true
+
+  - name: Supabase
+    careers_url: https://jobs.ashbyhq.com/supabase
+    notes: "Ashby. Software Engineer roles marked Remote, Global."
+    enabled: true
+
+  - name: Linear
+    careers_url: https://jobs.ashbyhq.com/linear
+    notes: "Ashby. Remote fullstack and product engineers (Europe / North America regions)."
+    enabled: true
+
+  - name: n8n
+    careers_url: https://jobs.ashbyhq.com/n8n
+    notes: "Ashby. Remote product engineer (TS/NodeJS) and forward deployed engineers."
+    enabled: true
+
+  - name: Grafana Labs
+    careers_url: https://job-boards.greenhouse.io/grafanalabs
+    api: https://boards-api.greenhouse.io/v1/boards/grafanalabs/jobs
+    notes: "Greenhouse. Many remote Senior Full Stack / Backend roles, per-country postings."
+    enabled: true
+
+  - name: GitLab
+    careers_url: https://job-boards.greenhouse.io/gitlab
+    api: https://boards-api.greenhouse.io/v1/boards/gitlab/jobs
+    notes: "Greenhouse. Remote Fullstack / Backend engineers."
+    enabled: true
+
+  # ---- Global remote-first employers (any country, no Argentina requirement) ----
+  - name: Vercel
+    careers_url: https://job-boards.greenhouse.io/vercel
+    api: https://boards-api.greenhouse.io/v1/boards/vercel/jobs
+    notes: "Greenhouse. Next.js and AI SDK company, many remote engineering roles."
+    enabled: true
+
+  - name: PostHog
+    careers_url: https://jobs.ashbyhq.com/posthog
+    notes: "Ashby. Remote-first, TypeScript and Python product engineers."
+    enabled: true
+
+  - name: Remote
+    careers_url: https://apply.remote.com/jobs
+    notes: "Remote.com own board (not an aggregator). LATAM and worldwide roles."
+    enabled: true
+
+  # ---- Argentina (hybrid or on-site there also counts as a plus; see criteria.md) ----
+  - name: Mercado Libre
+    careers_url: https://mercadolibre.eightfold.ai/careers
+    domain: mercadolibre.com
+    notes: "Eightfold. Major Argentine tech employer with remote and hybrid roles."
+    enabled: true
+
+  - name: Despegar
+    careers_url: https://jobs.lever.co/despegar
+    notes: "Lever. Buenos Aires, hybrid."
+    enabled: true
+
+  - name: Okta
+    careers_url: https://job-boards.greenhouse.io/okta
+    api: https://boards-api.greenhouse.io/v1/boards/okta/jobs
+    notes: "Greenhouse. Auth0 posts here too; Argentina count UNVERIFIED."
+    enabled: true
+
+  - name: InvGate
+    careers_url: https://job-boards.greenhouse.io/invgate
+    api: https://boards-api.greenhouse.io/v1/boards/invgate/jobs
+    notes: "Greenhouse. Argentine company, remote."
+    enabled: true
+
+  - name: Canals
+    careers_url: https://jobs.ashbyhq.com/canals
+    notes: "Ashby. Lists remote Argentina roles."
+    enabled: true
+
+  - name: Atomic Invest
+    careers_url: https://jobs.ashbyhq.com/atomic-invest
+    notes: "Ashby. Remote and Buenos Aires."
+    enabled: true
+
+  - name: Naranja X
+    provider: teamtailor
+    careers_url: https://naranjax.na.teamtailor.com
+    notes: "Teamtailor RSS. Buenos Aires and Cordoba, Node roles, hybrid. Explicit provider because of the .na host."
+    enabled: true
+
+  - name: Belo
+    provider: teamtailor
+    careers_url: https://work.belo.app
+    notes: "Teamtailor RSS."
+    enabled: true
+
+  - name: Ripio
+    provider: teamtailor
+    careers_url: https://jobs.ripio.com
+    notes: "Teamtailor RSS."
+    enabled: true
+
+  - name: Uala
+    careers_url: https://uala.careers.hibob.com/jobs
+    notes: "HiBob. Argentine neobank."
+    enabled: true
+
+  - name: Grupo Fyo
+    careers_url: https://grupofyo.hiringroom.com/jobs
+    notes: "HiringRoom. Argentina-based company with engineering and AI roles."
+    enabled: true
+
+# ---------------------------------------------------------------------------------------------
+# Job boards (board-wide public feeds, filtered locally by the title_filter above).
+# ---------------------------------------------------------------------------------------------
+job_boards:
+  - name: Get on Board
+    provider: getonbrd
+    categories: [programming, machine-learning-ai]
+    max_pages: 5
+    notes: "LatAm-heavy tech board, public JSON:API. Argentina remote contractor roles with USD pay. Was 'programming' with 3 pages: cut at 300 rows and missed AI roles."
+    enabled: true
+
+  - name: Hacker News Who is hiring
+    provider: hackernews
+    notes: "Current monthly Ask HN: Who is hiring? thread via Algolia. The Freelancer thread is not read."
+    enabled: true
+
+  - name: Himalayas
+    provider: himalayas
+    max_pages: 50
+    notes: "Global remote feed, 20 per page, hard cap 50 pages = 1000 newest of 116k. Cannot use the API country filter (that needs a local parser)."
+    enabled: true
+
+  - name: Jobicy
+    provider: jobicy
+    notes: "Global remote aggregator, 7-day window, no geo filter (any country counts). Fair use: at most one pass an hour."
+    enabled: true
+
+  - name: a16z speedrun talent
+    provider: a16z-speedrun-talent
+    max_pages: 10
+    a16z_speedrun_talent:
+      filters: { scope: everywhere, fn: engineering, wp: remote, posted: 30d }
+    notes: "a16z portfolio startups, remote engineering, last 30 days. Free API, no key."
+    enabled: true
+
+  - name: Wellfound
+    provider: wellfound
+    wellfound:
+      roles: [full-stack-engineer, frontend-engineer, software-engineer]
+      remote: true
+      max_companies: 25
+    notes: "Startups with salary and equity. Some postings are years old, the 45-day age filter drops them when a date is given."
+    enabled: true
+
+  - name: Remotive
+    provider: remotive
+    notes: "Remote board, public JSON. Terms: do not repost to other boards."
+    enabled: true
+
+  - name: Remote OK
+    provider: remoteok
+    notes: "Remote board, newest ~100 only. Low engineering volume. Link back if republished."
+    enabled: true
+
+  - name: We Work Remotely
+    provider: weworkremotely
+    notes: "Remote board RSS. The region tag can overstate (says Anywhere for US-only)."
+    enabled: true

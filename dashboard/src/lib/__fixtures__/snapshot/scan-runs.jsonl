@@ -1,0 +1,2 @@
+{"at": "2026-11-27T00:11:01-03:00", "dry_run": false, "company": "", "node_exit": 0, "note": "", "receipt": {"version": "careerops.scan.receipt@1", "date": "2026-11-27", "scanned": 29, "skipped": 0, "found": 7269, "filtered": 5927, "duplicates": 342, "added": 1000, "errors": [], "unverified_zero": [], "partial": [{"company": "a16z speedrun talent", "reason": "page-cap", "fetched": 500}], "dry_run": false}, "new_leads": 1000, "leads_file": "data\\leads\\2026-11-27-scan.jsonl", "pin": "5464a8bb75781d06f208a1e6296b62e792f787e4"}
+{"at": "2026-11-27T01:

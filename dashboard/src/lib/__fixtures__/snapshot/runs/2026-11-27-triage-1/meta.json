@@ -1,0 +1,12 @@
+{
+  "id": "2026-11-27-triage-1",
+  "type": "triage",
+  "started": "2026-11-27T13:20:00-03:00",
+  "total": 27,
+  "status": "running",
+  "done": 14,
+  "ok": 14,
+  "fail": 0,
+  "updated": "2026-11-27T13:42:10-03:00",
+  "note": "batch 14 of 27"
+}

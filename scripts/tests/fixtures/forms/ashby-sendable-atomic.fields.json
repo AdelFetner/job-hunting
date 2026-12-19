@@ -1,0 +1,82 @@
+{
+ "fields": [
+  {
+   "tag": "input",
+   "type": "file",
+   "name": "",
+   "id": "",
+   "label": "",
+   "role": "",
+   "maxlength": null,
+   "required": false,
+   "options": null,
+   "accept": "application/pdf,.pdf,application/msword,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx,application/vnd.oasis.opendocument.text,.odt,application/rtf,.rtf,text/plain,.txt,text/markdown,.md",
+   "visible": true
+  },
+  {
+   "tag": "input",
+   "type": "text",
+   "name": "_systemfield_name",
+   "id": "_systemfield_name",
+   "label": "Name",
+   "role": "",
+   "maxlength": null,
+   "required": true,
+   "options": null,
+   "accept": null,
+   "visible": true
+  },
+  {
+   "tag": "input",
+   "type": "email",
+   "name": "_systemfield_email",
+   "id": "_systemfield_email",
+   "label": "Email",
+   "role": "",
+   "maxlength": null,
+   "required": true,
+   "options": null,
+   "accept": null,
+   "visible": true
+  },
+  {
+   "tag": "input",
+   "type": "file",
+   "name": "",
+   "id": "_systemfield_resume",
+   "label": "Resume",
+   "role": "",
+   "maxlength": null,
+   "required": true,
+   "options": null,
+   "accept": "application/pdf,.pdf,application/msword,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx,application/vnd.oasis.opendocument.text,.odt,application/rtf,.rtf,text/plain,.txt,text/markdown,.md,image/*,video/*,audio/*",
+   "visible": true
+  },
+  {
+   "tag": "input",
+   "type": "url",
+   "name": "1ada874a-c72e-4e33-9ddc-10e28971dbcc",
+   "id": "1ada874a-c72e-4e33-9ddc-10e28971dbcc",
+   "label": "Linkedin profile",
+   "role": "",
+   "maxlength": null,
+   "required": true,
+   "options": null,
+   "accept": null,
+   "visible": true
+  },
+  {
+   "tag": "textarea",
+   "type": "textarea",
+   "name": "g-recaptcha-response",
+   "id": "g-recaptcha-response-100000",
+   "label": "",
+   "role": "",
+   "maxlength": null,
+   "required": false,
+   "options": null,
+   "accept": null,
+   "visible": true
+  }
+ ]
+}
