@@ -1,131 +1,131 @@
-# Fuentes de ofertas: investigación del 2026-11-26
+# Job sources: research from 2026-11-26
 
-**Actualización:** con criterio global, una oferta no necesita mencionar Argentina ni LatAm. Un híbrido o presencial en tu país además suma. Las cifras de Argentina de abajo son un subconjunto útil, no el filtro. Lo que cambia: las fuentes remotas globales valen más (RemoteOK, We Work Remotely, Jobicy sin filtro de país, Himalayas completo), y las locales pasan a ser un plus.
+**Update:** under the global criterion, a posting doesn't need to mention Argentina or LatAm. A hybrid or on-site role in your country is also a plus. The Argentina figures below are a useful subset, not the filter. What changes: global remote sources are worth more (RemoteOK, We Work Remotely, Jobicy without a country filter, all of Himalayas), and local ones become a plus.
 
-Cuatro investigadores abrieron las fuentes de verdad (no repiten lo que dice cada sitio). Dos limitaciones: su lector no es el scanner, y varias cifras salen de fragmentos de buscador y no de la página (se marcan). Mercado Libre, Computrabajo AR, Indeed y Startups Argentina le dieron 403 o 429 al lector, así que no se pudieron leer directo. **Mercado Libre sí lo lee el scanner** (ver corridas de prueba).
+Four researchers actually opened the sources (they don't repeat what each site says). Two limitations: their reader is not the scanner, and several figures come from search engine snippets and not from the page (these are flagged). Mercado Libre, Computrabajo AR, Indeed and Startups Argentina returned 403 or 429 to the reader, so they couldn't be read directly. **The scanner does read Mercado Libre** (see the test runs).
 
-**Regla que decide todo:** que un robots.txt lo permita no alcanza. Si los términos del sitio prohíben leerlo con un programa, el scanner no lo lee.
+**The rule that decides everything:** it isn't enough for a robots.txt to allow it. If the site's terms forbid reading it with a program, the scanner doesn't read it.
 
-## 1. Lo que NO se puede leer automáticamente (cita textual)
+## 1. What can NOT be read automatically (verbatim quotes)
 
-| Fuente | Qué dicen sus reglas | Qué hacer |
+| Source | What their rules say | What to do |
 |---|---|---|
-| **LinkedIn** | robots.txt: "The use of robots or other automated means to access LinkedIn without the express permission of LinkedIn is strictly prohibited." User Agreement 8.2.2 prohíbe "scripts, robots ... (such as crawlers, browser plugins and add-ons ...)". No hay API de lectura para individuos (la de empleos es solo para socios y está cerrada a nuevos). | Solo alertas por mail (ver sección 5). Nunca pedirle a un programa que abra los links de LinkedIn. |
-| **Remote Rocketship** | robots.txt lo permite, pero Términos 5: "Scraping the Platform, running automated browser sessions, or performing request bursts that mimic scraping is prohibited." Su API paga sí está permitida. | Alertas por mail o API paga (ver sección 4). Navegarlo a mano es libre. |
-| **Y Combinator Work at a Startup** | Términos de YC: "you will not engage in or use any data mining, robots, scraping". Las páginas públicas se cortan a las 20 ofertas y piden crear perfil. De 20 ofertas remotas de ingeniería leídas, ninguna aceptaba LatAm. | No vale la pena. Mejor seguir a cada empresa YC en su propio Ashby o Greenhouse. |
-| **Bumeran** | Términos 1.5.1: prohíben "cualquier máquina, software, herramienta, agente u otro mecanismo para navegar o buscar" fuera de sus buscadores. ZonaJobs comparte plataforma (términos sin leer, se asume igual). | Solo alertas por mail. |
-| **Indeed** | robots.txt: `Disallow: /viewjob`, `/rc/`. | Solo alertas por mail. |
-| **Startups Argentina** | robots.txt permite a un agente genérico pero prohíbe a ClaudeBot, anthropic-ai y Claude-Web. Tiene su propio conector MCP. | No lo escaneo yo. Si querés usarlo, conectalo vos a tu cuenta de Claude o ChatGPT. Qué es exactamente "Para vos" no se pudo ver (429). |
+| **LinkedIn** | robots.txt: "The use of robots or other automated means to access LinkedIn without the express permission of LinkedIn is strictly prohibited." User Agreement 8.2.2 forbids "scripts, robots ... (such as crawlers, browser plugins and add-ons ...)". There is no read API for individuals (the jobs one is for partners only and closed to new ones). | Email alerts only (see section 5). Never ask a program to open LinkedIn links. |
+| **Remote Rocketship** | robots.txt allows it, but Terms 5: "Scraping the Platform, running automated browser sessions, or performing request bursts that mimic scraping is prohibited." Its paid API is allowed. | Email alerts or the paid API (see section 4). Browsing it by hand is free. |
+| **Y Combinator Work at a Startup** | YC terms: "you will not engage in or use any data mining, robots, scraping". Public pages stop at 20 postings and ask you to create a profile. Of 20 remote engineering postings read, none accepted LatAm. | Not worth it. Better to follow each YC company on its own Ashby or Greenhouse. |
+| **Bumeran** | Terms 1.5.1 forbid (translated from Spanish) "any machine, software, tool, agent or other mechanism to browse or search" outside its own search tools. ZonaJobs shares the platform (terms not read, assumed to be the same). | Email alerts only. |
+| **Indeed** | robots.txt: `Disallow: /viewjob`, `/rc/`. | Email alerts only. |
+| **Startups Argentina** | robots.txt allows a generic agent but forbids ClaudeBot, anthropic-ai and Claude-Web. It has its own MCP connector. | I don't scan it. If you want to use it, connect it yourself to your Claude or ChatGPT account. What exactly "Para vos" ("For you") is couldn't be seen (429). |
 
-## 2. Se pueden prender solo con configuración (ya existen en el scanner)
+## 2. Can be turned on with configuration only (already in the scanner)
 
-| Fuente | Qué da | Verificado | Pendiente de probar |
+| Source | What it gives | Verified | Still to be tested |
 |---|---|---|---|
-| **Jobicy** con `geo: argentina` y otra con `geo: latam` | Remoto, filtro de país del lado del servidor | En las primeras 50 de LatAm, al menos 3 roles de ingeniería para Argentina (Oowlish, BigID) con fechas del 25 y 26 de nov | Términos sin leer. Pide como mucho una pasada por hora |
-| **a16z speedrun talent** | Startups de a16z y SF, API pública sin clave | 22.783 roles. `q=argentina`: 11. `q=latam`: 90. Ingeniería remota con IA: 98 | El filtro de país no está documentado localmente |
-| **Wellfound** (roles + remoto) | Startups, con sueldo y equity | 814 resultados remotos de full-stack. De 13 leídos, 6 "Remote only, Everywhere" | Términos completos sin leer. Hay publicaciones de hace 4 y 10 años: exigir antigüedad máxima. Puede generar cientos de pedidos por corrida |
-| **Get on Board**: sumar `machine-learning-ai` y subir `max_pages` | Hoy `programming` con 3 páginas se corta a 300 filas sin avisar y deja afuera los roles de IA | API de Argentina: 15 resultados para "full stack" y 40 para "engineer", 7 de 15 con USD por mes (1.200 a 6.000) | Un puesto remoto aparece solo como `Remote`, sin los países |
-| **Mercado Libre** (Eightfold, `mercadolibre.eightfold.ai`) | Mayor empleador tech de Argentina, con roles remotos e híbridos | Una oferta abierta ("Software Engineer Backend", Buenos Aires, híbrido, sin sueldo) | Probado con el scanner |
-| **Despegar** (Lever), **Okta/Auth0** y **InvGate** (Greenhouse), **Canals** y **Atomic Invest** (Ashby) | Empresas con roles remotos o en Buenos Aires | APIs respondieron. Canals y Atomic Invest aceptan remoto Argentina explícito | Cantidad de roles útiles |
-| **Naranja X, Belo, Ripio** (Teamtailor), **Ualá** (HiBob), **Grupo Fyo** (HiringRoom, Rosario) | Fintech y empresas de la provincia | RSS con 8, 6 y 3 ofertas. Fyo: 8 vacantes, incluye "Forward Deployed Engineer" y "Agent Engineer IA" en Rosario | El host `.na.teamtailor.com` puede no autodetectarse. HiBob pide un encabezado que el scanner manda |
-| **Remotive** | 3 o 4 de 16 abiertas a LatAm | Término de uso: "no repostear" | Poco volumen |
+| **Jobicy** with `geo: argentina` and another with `geo: latam` | Remote, server-side country filter | In the first 50 for LatAm, at least 3 engineering roles for Argentina (Oowlish, BigID) dated Nov 25 and 26 | Terms not read. Asks for one pass per hour at most |
+| **a16z speedrun talent** | a16z and SF startups, public API with no key | 22,783 roles. `q=argentina`: 11. `q=latam`: 90. Remote engineering with AI: 98 | The country filter is not documented locally |
+| **Wellfound** (roles + remote) | Startups, with salary and equity | 814 remote full-stack results. Of 13 read, 6 "Remote only, Everywhere" | Full terms not read. There are postings from 4 and 10 years ago: require a maximum age. It can generate hundreds of requests per run |
+| **Get on Board**: add `machine-learning-ai` and raise `max_pages` | Today `programming` with 3 pages is cut at 300 rows without warning and leaves out the AI roles | Argentina API: 15 results for "full stack" and 40 for "engineer", 7 of 15 with USD per month (1,200 to 6,000) | A remote role shows up only as `Remote`, without the countries |
+| **Mercado Libre** (Eightfold, `mercadolibre.eightfold.ai`) | Largest tech employer in Argentina, with remote and hybrid roles | One open posting ("Software Engineer Backend", Buenos Aires, hybrid, no salary) | Tested with the scanner |
+| **Despegar** (Lever), **Okta/Auth0** and **InvGate** (Greenhouse), **Canals** and **Atomic Invest** (Ashby) | Companies with remote roles or roles in Buenos Aires | The APIs responded. Canals and Atomic Invest explicitly accept remote from Argentina | Number of useful roles |
+| **Naranja X, Belo, Ripio** (Teamtailor), **Ualá** (HiBob), **Grupo Fyo** (HiringRoom, Rosario) | Fintech and companies from the province | RSS with 8, 6 and 3 postings. Fyo: 8 openings, including "Forward Deployed Engineer" and "Agent Engineer IA" in Rosario | The `.na.teamtailor.com` host may not be auto-detected. HiBob asks for a header that the scanner sends |
+| **Remotive** | 3 or 4 of 16 open to LatAm | Terms of use: "do not repost" | Low volume |
 
-**Mejor no prender:** Working Nomads (casi todo recruiters), Torre (retirado: la API devuelve 400), Gupy (solo Brasil y lee `profile.yml` si no se le dan palabras), Manfred (España), Welcome to the Jungle (Europa). Con el criterio global quedaron **prendidas** RemoteOK y We Work Remotely: tienen poco volumen de ingeniería, pero son gratis y una oferta sin país escrito cuenta.
+**Better left off:** Working Nomads (almost all recruiters), Torre (retired: the API returns 400), Gupy (Brazil only, and it reads `profile.yml` if it gets no keywords), Manfred (Spain), Welcome to the Jungle (Europe). Under the global criterion, RemoteOK and We Work Remotely stayed **on**: they have little engineering volume, but they are free and a posting with no country written counts.
 
-## 3. Necesitan un parser local (hoy `VENDOR.md` regla 3 lo prohíbe)
+## 3. Need a local parser (today `VENDOR.md` rule 3 forbids it)
 
-| Fuente | Por qué | Qué trae |
+| Source | Why | What it brings |
 |---|---|---|
-| **Himalayas por búsqueda** | El proveedor actual tiene `limit=20` fijo y se corta en 30 páginas, o sea **600 de 116.707 ofertas (0,5%)**. No puede usar el filtro de país de la API | Con `q=full stack&country=Argentina` hay 286 resultados, unas 9 de 20 muestreadas son explícitas para LatAm o Argentina. Cuidado: varias son agencias (Lemon.io, Jobsity, G2i) |
-| **Selenios** (plataforma de unos 55 empleadores argentinos: Pomelo, Kavak, Mendel...) | Sin proveedor. Su `llms.txt` invita a agentes | Un solo parser cubriría todos |
-| **PyAr** (`python.org.ar/trabajo/rss/`) | RSS de la comunidad Python Argentina | 9 ofertas: backend Python remoto en USD, "Agentic Python Engineer" |
-| **Get on Board con `country_code=AR`** | El proveedor lee categorías, no la búsqueda por país | Mejor filtro de Argentina |
-| **StartupJobs.ar** | Sin proveedor | 104 ofertas, 5 de ingeniería de las primeras 20, casi todas Buenos Aires |
-| **Remotery, DailyRemote** (páginas de Argentina) | Sin proveedor, términos sin leer | 62 y 116 ofertas de full-stack para Argentina |
+| **Himalayas by search** | The current provider has a fixed `limit=20` and stops at 30 pages, that is, **600 of 116,707 postings (0.5%)**. It can't use the API's country filter | With `q=full stack&country=Argentina` there are 286 results, and about 9 of 20 sampled are explicitly for LatAm or Argentina. Careful: several are agencies (Lemon.io, Jobsity, G2i) |
+| **Selenios** (platform with about 55 Argentine employers: Pomelo, Kavak, Mendel...) | No provider. Its `llms.txt` invites agents | A single parser would cover all of them |
+| **PyAr** (`python.org.ar/trabajo/rss/`) | RSS from the Python Argentina community | 9 postings: remote Python backend in USD, "Agentic Python Engineer" |
+| **Get on Board with `country_code=AR`** | The provider reads categories, not the search by country | Better Argentina filter |
+| **StartupJobs.ar** | No provider | 104 postings, 5 engineering ones in the first 20, almost all in Buenos Aires |
+| **Remotery, DailyRemote** (Argentina pages) | No provider, terms not read | 62 and 116 full-stack postings for Argentina |
 
-**Riesgo del parser local (leído en el código):** el script corre sin sandbox, con red y archivos completos, y **hereda todo el entorno**. `scan.py` solo borra las variables `CAREER_OPS_*` y `PLAYWRIGHT_*`. Si se habilita, hay que escribir los scripts propios, auditarlos, y hacer que `scan.py` limpie el entorno completo antes de correrlos.
+**Risk of the local parser (read in the code):** the script runs without a sandbox, with full network and file access, and **inherits the whole environment**. `scan.py` only removes the `CAREER_OPS_*` and `PLAYWRIGHT_*` variables. If it is enabled, you have to write your own scripts, audit them, and make `scan.py` clean the entire environment before running them.
 
 ## 4. Remote Rocketship
 
-- Agrega ofertas de las páginas de empleo de más de 100.000 empresas. **Cada oferta lleva al ATS original** (Ashby, Greenhouse, Workday, Eightfold), sin muro propio. Dice que cerca de un tercio no está en LinkedIn (para Argentina, 43% de la semana).
-- **Argentina, remoto (sus conteos):** 4.988 ofertas en total, 526 nuevas esta semana. Por rol: software engineer 685, full-stack 323 (42 nuevas), front-end 50, AI engineer 79 (11 nuevas). Ojo: la página general de Argentina mezcla marketing y ventas; usar `/country/argentina/jobs/<rol>/`.
-- **Precio:** $29 al mes, $59 por 3 meses, $99 al año. Mismo contenido en todos los planes. Alertas por mail cada hora o cada día, y API (500 pedidos o 3.000 ofertas por día, 50 por pedido, `locationFilters` acepta Argentina).
-- **Ruta correcta:** usarlo como descubrimiento. Alertas pagas por mail, o la API con un llamado al día, y guardar **solo la URL del ATS original**. Después los proveedores de Ashby, Greenhouse y Eightfold ya existentes leen el texto real. Sus términos limitan el caché a 24 horas y prohíben el archivo histórico masivo. No está verificado si guardar títulos y URLs cuenta como archivo, por eso guardar solo la URL.
-- Duplicados: se vieron repetidos (misma oferta en dos portales de Workday). El embudo deduplica por URL del ATS.
+- It aggregates postings from the career pages of more than 100,000 companies. **Each posting leads to the original ATS** (Ashby, Greenhouse, Workday, Eightfold), with no wall of its own. It says about a third are not on LinkedIn (for Argentina, 43% of the week).
+- **Argentina, remote (their counts):** 4,988 postings in total, 526 new this week. By role: software engineer 685, full-stack 323 (42 new), front-end 50, AI engineer 79 (11 new). Note: the general Argentina page mixes in marketing and sales; use `/country/argentina/jobs/<role>/`.
+- **Price:** $29 per month, $59 for 3 months, $99 per year. Same content on every plan. Email alerts every hour or every day, and an API (500 requests or 3,000 postings per day, 50 per request, `locationFilters` accepts Argentina).
+- **The right path:** use it for discovery. Paid email alerts, or the API with one call per day, and store **only the URL of the original ATS**. After that, the existing Ashby, Greenhouse and Eightfold providers read the real text. Its terms limit caching to 24 hours and forbid bulk historical archiving. It is not verified whether storing titles and URLs counts as an archive, so store only the URL.
+- Duplicates: some were seen (the same posting on two Workday portals). The funnel deduplicates by ATS URL.
 
-### Lectura opcional por browser relay (`scripts/relay/rrs.mjs`)
+### Optional reading through a browser relay (`scripts/relay/rrs.mjs`)
 
-**Advertencia:** sus términos (sección 5) prohíben "running automated browser sessions". El script `scripts/relay/rrs.mjs` es opcional y no forma parte del scanner auditado; si decidís usarlo contra páginas públicas desde tu propio navegador, asumís ese riesgo. Por eso está acotado a volumen bajo:
+**Warning:** its terms (section 5) forbid "running automated browser sessions". The `scripts/relay/rrs.mjs` script is optional and not part of the audited scanner; if you decide to use it against public pages from your own browser, you take on that risk. That is why it is limited to low volume:
 
-**El método** (`scripts/relay/rrs.mjs`, no forma parte del scanner auditado):
+**The method** (`scripts/relay/rrs.mjs`, not part of the audited scanner):
 
-- Solo páginas **públicas**: sin login, sin API, sin claves, sin funciones pagas.
-- **Topes por corrida:** 10 páginas de listado (hoy 7, de 20 ofertas cada una, ordenadas por fecha) y 40 páginas de oferta. Pausas al azar de 2,5 a 6 segundos entre páginas.
-- **Se frena** al primer síntoma de bloqueo (captcha, "too many requests", "access denied") y lo informa.
-- Deja la pestaña en la URL en la que la encontró.
-- **Qué guarda:** solo lo que el embudo necesita. La `url` del lead es el **link del empleador** (la oferta original en Ashby, Greenhouse, Workday, etc.), así el texto real lo lee después `jd.py` desde el empleador y nunca desde Remote Rocketship. Nada se archiva en masa.
-- **El fragmento** (máx. 600 caracteres) lleva sueldo si lo hay, si no está en LinkedIn, el puntaje de "ghost job" que calcula el sitio, cuándo la vio por primera vez y, si la página lo marca, una nota de riesgo de la empresa (por ejemplo "parked domain" en Stayd). Se le sacan URLs, mails, teléfonos y frases que den órdenes a una IA.
-- Los listados que lee hoy: Argentina (full-stack, front-end, AI engineer, software engineer) y globales (software engineer, AI engineer, node.js). Se editan en `DEFAULT_QUERIES`.
-- **Salida:** `data/leads/<fecha>-rrs.jsonl`, que se carga con `jobs.py ingest` igual que el del scanner. El `source` es `agent:other:remoterocketship`.
+- **Public** pages only: no login, no API, no keys, no paid features.
+- **Caps per run:** 10 listing pages (today 7, with 20 postings each, sorted by date) and 40 posting pages. Random pauses of 2.5 to 6 seconds between pages.
+- **It stops** at the first sign of blocking (captcha, "too many requests", "access denied") and reports it.
+- It leaves the tab on the URL where it found it.
+- **What it stores:** only what the funnel needs. The lead's `url` is the **employer's link** (the original posting on Ashby, Greenhouse, Workday, etc.), so the real text is read later by `jd.py` from the employer and never from Remote Rocketship. Nothing is archived in bulk.
+- **The snippet** (max. 600 characters) carries the salary if there is one, whether it is not on LinkedIn, the "ghost job" score the site computes, when it was first seen and, if the page flags it, a risk note about the company (for example "parked domain" on Stayd). URLs, emails, phone numbers and sentences that give orders to an AI are removed.
+- The listings it reads today: Argentina (full-stack, front-end, AI engineer, software engineer) and global (software engineer, AI engineer, node.js). They are edited in `DEFAULT_QUERIES`.
+- **Output:** `data/leads/<date>-rrs.jsonl`, which is loaded with `jobs.py ingest` just like the scanner's. The `source` is `agent:other:remoterocketship`.
 
-**Qué se midió la primera vez (2026-11-27):** 140 ofertas listadas, 90 candidatas por el título de la URL, 40 leídas, **40 con link del empleador**, 0 bloqueos. Hosts de destino: Greenhouse 6, Ashby 4, Workable 4, Join 3, Workday 3, Teamtailor 2, Recruitee 2. Una oferta (Stayd) traía una nota de riesgo del propio sitio.
+**What was measured the first time (2026-11-27):** 140 postings listed, 90 candidates by the title in the URL, 40 read, **40 with an employer link**, 0 blocks. Destination hosts: Greenhouse 6, Ashby 4, Workable 4, Join 3, Workday 3, Teamtailor 2, Recruitee 2. One posting (Stayd) carried a risk note from the site itself.
 
-**Límites conocidos:** con 40 páginas por corrida se leen unas 40 de 90 candidatas; el resto queda para otra corrida o para subir el tope. El filtro por URL es grueso (la validación real es el triage). El sitio calcula el "ghost score" por su cuenta; no lo verifiqué. Dos fragmentos perdieron frases por el filtro de instrucciones, probablemente falsos positivos como "AI assistant" dentro de una descripción legítima.
+**Known limits:** with 40 pages per run, about 40 of 90 candidates get read; the rest waits for another run or for a higher cap. The URL filter is coarse (triage is the real validation). The site computes the "ghost score" on its own; I didn't verify it. Two snippets lost sentences to the instruction filter, probably false positives such as "AI assistant" inside a legitimate description.
 
-**Qué haría falta para volver al camino sin riesgo:** pagar el plan ($29 al mes) y usar sus alertas por mail o su API con un llamado diario. Ya está medido en la sección anterior.
+**What it would take to go back to the risk-free path:** pay for the plan ($29 per month) and use its email alerts or its API with one daily call. It is already measured in the previous section.
 
-## 5. LinkedIn: rutina dentro de las reglas
+## 5. LinkedIn: a routine within the rules
 
-El importador de career-ops **no entra a LinkedIn**: lee los mails de alerta guardados como `.eml`, `.txt` o `.mbox` (sin login ni Gmail) y guarda cada oferta como `linkedin.com/jobs/view/<id>`. Guarda solo el título y el link. **Nunca hay que dejar que un script abra ese link.** Hay que resolver cada fila a la oferta en el ATS de la empresa, o puntuarla desde ahí.
+The career-ops importer **doesn't go into LinkedIn**: it reads alert emails saved as `.eml`, `.txt` or `.mbox` (no login and no Gmail) and stores each posting as `linkedin.com/jobs/view/<id>`. It stores only the title and the link. **A script must never be allowed to open that link.** Each row has to be resolved to the posting on the company's ATS, or scored from there.
 
-Seis alertas de LinkedIn (máximo 20 por cuenta, Premium no lo cambia), por **mail y diaria**, con notificaciones push apagadas:
+Six LinkedIn alerts (20 per account at most, Premium doesn't change it), by **email and daily**, with push notifications off:
 
-1. `("full stack" OR fullstack) AND (React OR "Next.js" OR TypeScript OR Node)`: Argentina, remoto, nivel Mid-Senior y Associate.
-2. `(frontend OR "front end" OR "front-end") AND (React OR "Next.js") AND TypeScript`: Argentina, remoto.
-3. `("AI engineer" OR LLM OR "AI agents" OR MCP OR "AI automation") AND (TypeScript OR Node OR Python)`: Argentina, remoto.
-4. `(NestJS OR GraphQL OR "Node.js") AND (AWS OR GCP) AND (senior OR staff OR lead)`: Argentina, remoto.
-5. `("Latin America" OR LATAM OR Americas) AND (engineer OR developer) AND (React OR Node)`: Argentina, remoto al 100%.
-6. `("founding engineer" OR "product engineer" OR "full stack") AND (startup OR seed OR "Series A")`: San Francisco Bay Area, remoto (muchas serán solo para EE. UU.).
+1. `("full stack" OR fullstack) AND (React OR "Next.js" OR TypeScript OR Node)`: Argentina, remote, Mid-Senior and Associate level.
+2. `(frontend OR "front end" OR "front-end") AND (React OR "Next.js") AND TypeScript`: Argentina, remote.
+3. `("AI engineer" OR LLM OR "AI agents" OR MCP OR "AI automation") AND (TypeScript OR Node OR Python)`: Argentina, remote.
+4. `(NestJS OR GraphQL OR "Node.js") AND (AWS OR GCP) AND (senior OR staff OR lead)`: Argentina, remote.
+5. `("Latin America" OR LATAM OR Americas) AND (engineer OR developer) AND (React OR Node)`: Argentina, 100% remote.
+6. `("founding engineer" OR "product engineer" OR "full stack") AND (startup OR seed OR "Series A")`: San Francisco Bay Area, remote (many will be US only).
 
-**Las alertas las creás a mano.** LinkedIn también prohíbe automatizar actividad con "browser plug-ins, or browser extensions". No está verificado si el mail de alerta lleva la descripción del puesto ni si Premium permite guardar sus filtros en una alerta.
+**You create the alerts by hand.** LinkedIn also forbids automating activity with "browser plug-ins, or browser extensions". It is not verified whether the alert email carries the job description or whether Premium lets you save its filters in an alert.
 
 ## 6. Hacker News
 
-Hoy se lee solo el hilo "Who is hiring". Faltan los hilos mensuales **"Freelancer? Seeking freelancer?"** (hay de oct, sept y nov 2026), que encajan con "cualquier tipo de relación". El hilo "Who wants to be hired?" (665 comentarios en nov) es un canal de salida: publicar tu perfil a mano. Cuántas ofertas son remotas o aceptan Argentina no está verificado.
+Today only the "Who is hiring" thread is read. Missing are the monthly **"Freelancer? Seeking freelancer?"** threads (there are ones for Oct, Sep and Nov 2026), which fit "any type of relationship". The "Who wants to be hired?" thread (665 comments in Nov) is an outbound channel: post your profile by hand. How many postings are remote or accept Argentina is not verified.
 
-## 7. Cosas sin leer ni verificar
+## 7. Not read or not verified
 
-Términos de Wellfound (completo), Jobicy, WWR, Remotive, Working Nomads, Remotery, DailyRemote, Kickstart y Hidden Jobs. Cantidad de remotos y de Argentina en los tableros de VC de Getro (Accel, Index) y de Sequoia (Consider), que solo mostraron cáscara de JavaScript. Matchar y Platanus (solo JavaScript). Rappi y Globant (sin ATS identificado). Computrabajo Argentina e Indeed (403). Lo que dice "Para vos" en Startups Argentina.
+Terms of Wellfound (in full), Jobicy, WWR, Remotive, Working Nomads, Remotery, DailyRemote, Kickstart and Hidden Jobs. Number of remote and Argentina postings on the VC boards of Getro (Accel, Index) and Sequoia (Consider), which only showed a JavaScript shell. Matchar and Platanus (JavaScript only). Rappi and Globant (no ATS identified). Computrabajo Argentina and Indeed (403). What "Para vos" says on Startups Argentina.
 
-## Corridas de prueba del 2026-11-27 (todas en seco, no escriben nada)
+## Test runs of 2026-11-27 (all dry runs, they write nothing)
 
-Cada fuente nueva se probó sola con `scan.py run --dry-run --company <nombre>`. "Pasan" = ofertas que sobreviven al filtro de títulos y de antigüedad y no estaban ya en el historial. Todas respondieron sin error.
+Each new source was tested on its own with `scan.py run --dry-run --company <name>`. "Pass" = postings that survive the title and age filters and were not already in the history. All of them responded without errors.
 
-| Fuente | Encontradas | Pasan | Nota |
+| Source | Found | Pass | Note |
 |---|---|---|---|
-| Wellfound | 1.313 | 466 | **Lectura parcial.** Es casi la mitad del volumen nuevo |
-| a16z speedrun talent | 500 | 193 | **Lectura parcial** (tope de 10 páginas) |
-| Jobicy | 1.558 | 158 | Muchas dicen "USA" o "Canada" en la ubicación: son restricciones de país que el validador evalúa |
-| Mercado Libre (Eightfold) | 752 | 69 | **Anda en el scanner**, aunque al investigador le dio 403 |
-| Okta | 361 | 52 | Cuántas son de Argentina no está medido |
-| Himalayas | 1.000 | 44 | **Parcial**: 1.000 de 116.707. Es el tope de 50 páginas |
-| Get on Board | 340 | 15 | Con `machine-learning-ai` agregado; 86 ya estaban en el historial |
-| Remote.com + RemoteOK + We Work Remotely | 245 | 18 | Con `--company Remote` se probaron las tres juntas |
+| Wellfound | 1,313 | 466 | **Partial read.** It is almost half of the new volume |
+| a16z speedrun talent | 500 | 193 | **Partial read** (10-page cap) |
+| Jobicy | 1,558 | 158 | Many say "USA" or "Canada" in the location: these are country restrictions that the validator evaluates |
+| Mercado Libre (Eightfold) | 752 | 69 | **Works in the scanner**, even though the researcher got a 403 |
+| Okta | 361 | 52 | How many are for Argentina is not measured |
+| Himalayas | 1,000 | 44 | **Partial**: 1,000 of 116,707. That is the 50-page cap |
+| Get on Board | 340 | 15 | With `machine-learning-ai` added; 86 were already in the history |
+| Remote.com + RemoteOK + We Work Remotely | 245 | 18 | `--company Remote` tested all three together |
 | Vercel | 86 | 6 | |
-| Canals | 20 | 6 | Incluye roles remotos de Argentina |
+| Canals | 20 | 6 | Includes remote roles for Argentina |
 | Remotive | 16 | 4 | |
 | Naranja X | 8 | 2 | |
-| Atomic Invest, Grupo Fyo | 13 y 7 | 1 y 1 | |
-| PostHog, Despegar, InvGate, Belo, Ripio, Ualá | 9, 103, 10, 6, 3 y 7 | 0 | Sin ofertas de ingeniería que pasen el filtro hoy |
+| Atomic Invest, Grupo Fyo | 13 and 7 | 1 and 1 | |
+| PostHog, Despegar, InvGate, Belo, Ripio, Ualá | 9, 103, 10, 6, 3 and 7 | 0 | No engineering postings that pass the filter today |
 
-**Total:** unas 1.000 ofertas nuevas, además de las 234 de la primera corrida. Es mucho para triage manual, pero el triage lee solo título, empresa, ubicación y un fragmento, y los validadores quedan acotados a 15 por día.
+**Total:** about 1,000 new postings, on top of the 234 from the first run. That is a lot for manual triage, but triage reads only title, company, location and a snippet, and the validators are capped at 15 per day.
 
-**Para decidir:** Wellfound y a16z traen casi dos tercios del volumen y ambos se leen parciales. Si el triage los encuentra ruidosos, se acota Wellfound a `full-stack-engineer` y se baja a un par de páginas. No lo recorté todavía porque no sé cuántas de esas 466 son buenas.
+**To decide:** Wellfound and a16z bring almost two thirds of the volume and both are read partially. If triage finds them noisy, narrow Wellfound to `full-stack-engineer` and lower it to a couple of pages. I haven't trimmed it yet because I don't know how many of those 466 are good.
 
-## Orden propuesto (actualizado)
+## Proposed order (updated)
 
-1. Configurar las fuentes de la sección 2 en `portals.yml` y probar con `scan.py run --dry-run`.
-2. Opcional: habilitar parsers locales auditados (Himalayas por búsqueda, Selenios, PyAr, Get on Board AR) limpiando el entorno antes de correrlos.
-3. Opcional: usar alertas o API de Remote Rocketship.
-4. Crear las alertas de LinkedIn a mano.
-5. A mano o con el scout, sin scanner: Y Combinator, Bumeran, ZonaJobs, Indeed y Startups Argentina (este último por su propio MCP).
+1. Configure the sources from section 2 in `portals.yml` and test with `scan.py run --dry-run`.
+2. Optional: enable audited local parsers (Himalayas by search, Selenios, PyAr, Get on Board AR), cleaning the environment before running them.
+3. Optional: use Remote Rocketship alerts or API.
+4. Create the LinkedIn alerts by hand.
+5. By hand or with the scout, without the scanner: Y Combinator, Bumeran, ZonaJobs, Indeed and Startups Argentina (the last one through its own MCP).

@@ -1,30 +1,30 @@
 # Criteria
 
-Lo que buscás. Las reglas las leen el scanner (vía `portals.yml`), el triage, los validadores y los redactores.
+What you are looking for. These rules are read by the scanner (through `portals.yml`), triage, the validators and the drafting agents.
 
-**`unset` significa que no hay restricción.** Un dato que falta nunca penaliza una oferta, y ningún agente inventa un valor para una clave `unset`. Editá cada clave con tus propias preferencias antes de correr el triage.
+**`unset` means there is no constraint.** Missing data never penalizes an opening, and no agent makes up a value for an `unset` key. Edit each key with your own preferences before running triage.
 
 ```
-target_roles: Producto e ingeniería. Full-stack, IA y roles con peso en front-end o backend (ejemplos: senior full-stack React, software engineer Ssr, backend)
-seniority: any. Prioridad a semi senior y senior
+target_roles: Product and engineering. Full-stack, AI and roles weighted towards front-end or backend (examples: senior full-stack React, mid-level software engineer, backend)
+seniority: any. Priority to mid-level and senior
 remote: any
 regions_allowed: global
 timezone_overlap: unset
 contract_types: any
 comp_floor: 1000 USD per month
-languages: inglés y español
-hard_dealbreakers: la oferta aclara que la presencia en oficina es obligatoria (presencial fijo o mudanza exigida) y no admite ninguna modalidad remota ni un acuerdo de viajes
+languages: English and Spanish
+hard_dealbreakers: the posting states that office attendance is mandatory (fully on-site or relocation required) and allows no remote arrangement or travel agreement
 soft_red_flags: unset
 linkedin_premium: no
 daily_validation_cap: 15
 ```
 
-## Cómo se leen estas reglas
+## How to read these rules
 
-- **Remoto:** una oferta remota global o sin país aclarado cuenta igual que una para tu país. Un puesto híbrido o presencial solo es dealbreaker si la oferta lo declara como requisito duro obligatorio sin posibilidad de negociación.
-- **Regiones:** global. Una exclusión escrita por la oferta ("US only", "citizenship required", "must reside in...") la maneja el validador como `Work auth: No sponsorship` con cita textual, y el triage la baja a 2.5. Una lista de países que no incluye el tuyo no se toma automáticamente como exclusión (muchas agencias listan países donde suelen contratar): pasa a revisión para que el validador la mire.
-- **Contrato:** cualquier tipo (contractor, relación de dependencia).
-- **Piso salarial:** un salario ausente nunca rompe el piso. Solo se aplica cuando la oferta publica una cifra en la misma moneda y período por debajo del mínimo, con cita textual.
-- **Seniority:** cualquiera, con prioridad en puntaje de ajuste según lo configurado arriba.
-- **LinkedIn Premium:** `yes` sube el límite de la nota de conexión de 200 a 300 caracteres.
-- **Tope diario de validaciones:** por defecto 15 por día.
+- **Remote:** a remote opening that is global or names no country counts the same as one for your country. A hybrid or on-site role is only a dealbreaker if the posting states it as a hard, mandatory requirement with no room for negotiation.
+- **Regions:** global. An exclusion written in the posting ("US only", "citizenship required", "must reside in...") is handled by the validator as `Work auth: No sponsorship` with a verbatim quote, and triage lowers it to 2.5. A list of countries that doesn't include yours is not automatically treated as an exclusion (many agencies list the countries where they usually hire): it goes to review so the validator can look at it.
+- **Contract:** any type (contractor, employee).
+- **Salary floor:** a missing salary never breaks the floor. It only applies when the posting publishes a figure in the same currency and period below the minimum, with a verbatim quote.
+- **Seniority:** any, with priority in the fit score as configured above.
+- **LinkedIn Premium:** `yes` raises the connection note limit from 200 to 300 characters.
+- **Daily validation cap:** 15 per day by default.
