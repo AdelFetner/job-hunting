@@ -1,77 +1,77 @@
-# Ranking y tiers
+# Ranking and tiers
 
-Cómo se ordenan las ofertas de la Sheet, de la que más conviene a la que menos. Lo calcula `scripts/rank.py` (sin red y sin tokens) y escribe dos columnas: `tier` y `rank`.
+How the openings in the Sheet are sorted, from the most worthwhile to the least. It is computed by `scripts/rank.py` (no network, no tokens), which writes two columns: `tier` and `rank`.
 
-**Qué es y qué no es.** Es una heurística transparente para poner primero lo que merece tu tiempo. **No es una probabilidad medida de que te contraten.** Ninguna postulación tiene respuesta todavía, así que los pesos y los cortes son provisorios (ver "Calibrar" abajo).
+**What it is and what it isn't.** It is a transparent heuristic to put first what deserves your time. **It is not a measured probability of getting hired.** No application has an answer yet, so the weights and cutoffs are provisional (see "Calibrating" below).
 
-## Los tres criterios que pediste
+## The three criteria you asked for
 
-Cada fila recibe tres puntajes de 0 a 1. Si algo no se puede juzgar con lo que hay en la fila, esa dimensión **se descarta** y los pesos se reescalan, igual que en el triage. Nunca se rellena con un valor medio.
+Each row gets three scores from 0 to 1. If something can't be judged from what is in the row, that dimension **is dropped** and the weights are rescaled, same as in triage. It is never filled in with an average value.
 
-| Dimensión | Peso | De dónde sale |
+| Dimension | Weight | Where it comes from |
 |---|---|---|
-| **Fit** (match con tu perfil) | 0,55 | El puntaje del validador si la oferta ya fue leída. Si no, el del triage (que solo vio título, ubicación y a veces un fragmento) |
-| **Chance** (que un humano la lea y pase a una segunda etapa) | 0,30 | Promedio de cuatro señales: frescura, apertura a Argentina o LatAm, nivel del título y, solo con validador, legitimidad |
-| **Condiciones** (mejores que las demás) | 0,15 | Un sueldo mensual declarado contra el piso de 1000 USD. Hasta que corre un validador casi siempre se desconoce |
+| **Fit** (match with your profile) | 0.55 | The validator's score if the posting has already been read. Otherwise the triage score (which only saw title, location and sometimes a snippet) |
+| **Chance** (that a human reads it and it moves to a second stage) | 0.30 | Average of four signals: freshness, openness to Argentina or LatAm, title level and, only with a validator, legitimacy |
+| **Conditions** (better than the rest) | 0.15 | A stated monthly salary against the 1000 USD floor. Almost always unknown until a validator runs |
 
-`rank = 100 x (0,55 fit + 0,30 chance + 0,15 condiciones) / (suma de los pesos de lo que se pudo juzgar)`
+`rank = 100 x (0.55 fit + 0.30 chance + 0.15 conditions) / (sum of the weights of what could be judged)`
 
-Las señales de **chance**:
+The **chance** signals:
 
-| Señal | Valores |
+| Signal | Values |
 |---|---|
-| Frescura (`posted`) | hasta 3 días 1,0 · 7 días 0,85 · 14 días 0,65 · 30 días 0,4 · más viejo 0,2. Publicar hoy da ventaja: las primeras postulaciones se leen |
-| Apertura | Argentina o LatAm nombrados 1,0 (menos competidores y explícitamente para vos) · worldwide 0,7 · remoto sin país 0,55 · presencial en otro lugar 0,2 · restricción escrita ("US only", "debés residir...") 0,1. **Una lista de países sin Argentina no cuenta como restricción** (tu decisión del 2026-11-27) |
-| Nivel del título | senior, semi senior, ssr, lead, staff, mid 1,0 · sin nivel 0,7 · principal, director, head 0,5 (por encima) · junior, intern 0,2 |
-| Legitimidad (solo validador) | High Confidence 1,0 · Proceed with Caution 0,6 · Suspicious 0,1 |
+| Freshness (`posted`) | up to 3 days 1.0 · 7 days 0.85 · 14 days 0.65 · 30 days 0.4 · older 0.2. Fresh postings have an edge: the first applications get read |
+| Openness | Argentina or LatAm named 1.0 (fewer competitors and explicitly for you) · worldwide 0.7 · remote with no country 0.55 · on-site elsewhere 0.2 · written restriction ("US only", "you must reside in...") 0.1. **A list of countries without Argentina does not count as a restriction** (your decision of 2026-11-27) |
+| Title level | senior, semi senior, ssr, lead, staff, mid 1.0 · no level 0.7 · principal, director, head 0.5 (above) · junior, intern 0.2 |
+| Legitimacy (validator only) | High Confidence 1.0 · Proceed with Caution 0.6 · Suspicious 0.1 |
 
-**Condiciones:** cifras en USD por mes (o por año, hora o semana convertidas). 3000 o más 1,0 · 2000 a 2999 0,8 · 1000 a 1999 0,55 · menos de 1000 0,1. Un sueldo ausente **nunca** penaliza (regla de `criteria.md`).
+**Conditions:** figures in USD per month (or converted from year, hour or week). 3000 or more 1.0 · 2000 to 2999 0.8 · 1000 to 1999 0.55 · under 1000 0.1. A missing salary **never** penalizes (rule from `criteria.md`).
 
-## Los nombres de los tiers
+## The tier names
 
-| Tier | Qué hacer | Condiciones para entrar |
+| Tier | What to do | Conditions to get in |
 |---|---|---|
-| **top** | Postulación a mano, primero. Son las mejores | Solo con un **validador** que leyó la oferta. `rank` 92 o más, fit 4,3 o más, confianza no Low, legitimidad no Suspicious |
-| **high** | Revisarlas pronto, en orden de `rank` | `rank` 88 o más. Una oferta que ningún validador leyó puede llegar a `high`, nunca a `top` |
-| **mid** | Se postula si queda tiempo, o con ayuda | `rank` 74 o más |
-| **low** | Se postula sola (envío automático, ver el diseño de auto-postulación) o último lugar | El resto con puntaje de fit |
-| **ignore** | Nunca se postula | `status` `skipped` o `closed`, decisión del validador `Skip`, o `work_auth` `No sponsorship`. **No tienen `rank`**: el Panel las cuenta aparte. Una fila ya enviada o respondida conserva el tier que tenía |
+| **top** | Apply by hand, first. These are the best ones | Only with a **validator** that read the posting. `rank` 92 or more, fit 4.3 or more, confidence not Low, legitimacy not Suspicious |
+| **high** | Review them soon, in `rank` order | `rank` 88 or more. A posting no validator has read can reach `high`, never `top` |
+| **mid** | Apply if there is time left, or with help | `rank` 74 or more |
+| **low** | Applied to automatically (automatic sending, see the auto-apply design) or last in line | Everything else with a fit score |
+| **ignore** | Never applied to | `status` `skipped` or `closed`, validator decision `Skip`, or `work_auth` `No sponsorship`. **They have no `rank`**: the Panel counts them separately. A row already sent or answered keeps the tier it had |
 
-Las filas sin triage (`found`) quedan sin tier ni rank: todavía nadie las miró.
+Rows without triage (`found`) have no tier or rank: nobody has looked at them yet.
 
-**Por qué `top` exige validador:** el triage lee solo el título y da 5,0 con mucha facilidad. En la primera corrida 8 de 70 PASS dieron 5,0 sin haber leído el cuerpo de la oferta. Un `top` tiene que haber sido leído completo.
+**Why `top` requires a validator:** triage reads only the title and gives 5.0 very easily. In the first run, 8 of 70 PASS got 5.0 without anyone reading the body of the posting. A `top` has to have been read in full.
 
-**Cómo se eligieron los cortes (2026-11-27).** Con los primeros cortes (72 y 58) el 77% de los PASS caía en `high`, y un tier con casi todo adentro no sirve para priorizar. Con 88 y 74, entre 70 PASS quedaron 20 `high`, 29 `mid` y 21 `low`. Es un reparto elegido a ojo sobre esos 70, no una medición.
+**How the cutoffs were chosen (2026-11-27).** With the first cutoffs (72 and 58), 77% of the PASS rows landed in `high`, and a tier with almost everything in it is useless for prioritizing. With 88 and 74, 70 PASS rows split into 20 `high`, 29 `mid` and 21 `low`. That split was eyeballed on those 70, it is not a measurement.
 
-## Cómo se usa
+## How to use it
 
 ```
-python scripts/rank.py compute            # escribe rank y tier en la tabla (la Sheet o el CSV)
-python scripts/rank.py compute --dry-run  # solo cuenta, no escribe
-python scripts/rank.py compute --explain <id>   # los componentes de una fila
-python scripts/rank.py top --limit 20     # las mejores, en pantalla
+python scripts/rank.py compute            # writes rank and tier to the table (the Sheet or the CSV)
+python scripts/rank.py compute --dry-run  # only counts, doesn't write
+python scripts/rank.py compute --explain <id>   # the components of one row
+python scripts/rank.py top --limit 20     # the best ones, on screen
 python scripts/jobs.py list --sort rank --tier top,high --limit 20
 ```
 
-Hay que volver a correr `rank.py compute` después de cada triage y de cada validación: el `rank` de una fila cambia cuando un validador la lee. En la Sheet, la pestaña **Panel** muestra las 25 mejores (tier top y high) siempre ordenadas, sin tocar nada, y la pestaña `jobs` queda ordenada por `rank` cuando se corre `restyle()` o `sortByRank()` desde el editor.
+`rank.py compute` has to be run again after every triage and every validation: a row's `rank` changes when a validator reads it. In the Sheet, the **Panel** tab shows the best 25 (top and high tiers), always sorted, without touching anything, and the `jobs` tab ends up sorted by `rank` when `restyle()` or `sortByRank()` is run from the editor.
 
-## Límites conocidos
+## Known limits
 
-- **No hay calibración.** Para saber si `rank` predice algo hay que comparar contra resultados reales (`replied`, `interview`, `rejected`). Con 0 respuestas no se puede. Cuando haya unas decenas, se compara y se ajustan las constantes de `rank.py`.
-- **"Chance" son señales indirectas.** La frescura y la apertura se leen de la fila. No sé cuántos postulantes hay por oferta, ni si la oferta es un fantasma. El puntaje de "ghost job" que calcula Remote Rocketship no se guarda en la tabla, y no verifiqué que sea correcto.
-- **El nivel sale de palabras del título.** Un título sin nivel vale 0,7 sin saber qué piden. No usa años de experiencia (no están en tu perfil y no se inventan).
-- **Agencias y marketplaces** (Lemon.io, Jobsity, Wizdaa, Proxify) son intermediarios, no el empleador. Hoy no restan ni suman. Es un candidato a señal futura.
-- **Las condiciones casi no pesan todavía** porque el sueldo se conoce recién con el validador, y muchas ofertas no lo publican.
+- **There is no calibration.** To know whether `rank` predicts anything, it has to be compared against real outcomes (`replied`, `interview`, `rejected`). With 0 replies that isn't possible. Once there are a few dozen, compare them and adjust the constants in `rank.py`.
+- **"Chance" is made of indirect signals.** Freshness and openness are read from the row. I don't know how many applicants each posting has, or whether the posting is a ghost job. The "ghost job" score computed by Remote Rocketship is not stored in the table, and I haven't verified that it is correct.
+- **Level comes from words in the title.** A title with no level is worth 0.7 without knowing what they ask for. It doesn't use years of experience (they aren't in your profile and they are not made up).
+- **Agencies and marketplaces** (Lemon.io, Jobsity, Wizdaa, Proxify) are intermediaries, not the employer. Today they neither add nor subtract. It is a candidate for a future signal.
+- **Conditions barely weigh in yet**, because the salary is only known once the validator runs, and many postings don't publish it.
 
-## Primera medición (2026-11-27)
+## First measurement (2026-11-27)
 
-Antes de tener respuestas reales, lo único que se puede comparar es el triage contra el validador. De las primeras 15 ofertas validadas (ordenadas por `rank`), el validador puntuó entre 2.8 y 4.4. Cuatro pasaron de 4.0 en el validador y el juez las bajó todas debajo de 4.0 (3.7 a 3.9). Dos hallazgos:
+Before there are real replies, the only thing that can be compared is triage against the validator. Of the first 15 validated postings (sorted by `rank`), the validator scored between 2.8 and 4.4. Four went above 4.0 with the validator and the judge lowered them all below 4.0 (3.7 to 3.9). Two findings:
 
-- El `top` vacío es el resultado correcto con estas reglas, no un error: pide validador, juez y un puntaje de encaje alto, y hoy ningún caso reúne las tres.
-- El triage da 5.0 con facilidad (8 de las 70 primeras PASS sin leer el cuerpo). Como el encaje pesa 55%, filas con ubicación dudosa quedan en `high`. Si la validación confirma que esas filas casi siempre caen, la salida es bajar su `chance` (hoy 0.35 por una ubicación que no nombra Argentina ni LATAM), no el peso del encaje.
+- An empty `top` is the correct result under these rules, not a bug: it requires a validator, a judge and a high fit score, and today no case has all three.
+- Triage gives 5.0 easily (8 of the first 70 PASS without reading the body). Since fit weighs 55%, rows with a doubtful location stay in `high`. If validation confirms that those rows almost always drop, the way out is to lower their `chance` (today 0.35 for a location that doesn't name Argentina or LATAM), not the weight of fit.
 
-## Calibrar
+## Calibrating
 
-1. Cuando haya al menos 20 filas con resultado (`replied`, `interview`, `offer`, `rejected`), exportar la tabla y mirar si las filas con `rank` más alto respondieron más.
-2. Si no, revisar primero la frescura y la apertura, que son las señales más fáciles de equivocar.
-3. Mover los cortes de los tiers para que `top` y `high` tengan un tamaño que puedas atender (hoy, unas 15 validaciones por día).
+1. Once there are at least 20 rows with an outcome (`replied`, `interview`, `offer`, `rejected`), export the table and check whether the rows with a higher `rank` got more replies.
+2. If not, check freshness and openness first, since they are the easiest signals to get wrong.
+3. Move the tier cutoffs so that `top` and `high` have a size you can handle (today, about 15 validations per day).

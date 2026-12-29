@@ -1,27 +1,27 @@
-STATUS: TEMPLATE — EDITÁ SEGÚN TU STACK Y EXPERIENCIA
+STATUS: TEMPLATE — EDIT TO MATCH YOUR STACK AND EXPERIENCE
 
-# Application note: qué se adapta a cada oferta
+# Application note: what gets adapted to each posting
 
-Lo usa `scripts/send.py` junto con `apply-en.md` / `apply-es.md`. **Sin modelo y sin gastar tokens:** el sender mira el texto de la oferta (`data/jd/<id>.txt`, ya bajado y limpiado por `jd.py`) solo con expresiones regulares. El texto de la oferta **nunca se copia** al mensaje: las regex solo eligen entre frases que aprobás vos acá. Una oferta que meta palabras para "dirigir" el mensaje, como mucho cambia qué frase aprobada sale.
+Used by `scripts/send.py` together with `apply-en.md` / `apply-es.md`. **No model and no tokens spent:** the sender looks at the posting text (`data/jd/<id>.txt`, already downloaded and cleaned by `jd.py`) with regular expressions only. The posting text is **never copied** into the message: the regexes only choose between sentences you approve here. A posting that plants words to "steer" the message can, at most, change which approved sentence goes out.
 
-Se adapta, además de `{company}` y `{role}`:
+Besides `{company}` and `{role}`, this is what gets adapted:
 
-1. **La línea de stack** (`{stack}`): las tecnologías de la oferta que de verdad usás (vocabulario cerrado de abajo), en el orden de abajo, máximo 5. Con menos de 2 coincidencias, la lista por defecto.
-2. **Hasta 2 frases de encaje** (`{themes}`), una por tema que la oferta pide. Cada frase debe ser un hecho respaldado por `profile.md`.
+1. **The stack line** (`{stack}`): the technologies in the posting that you really use (closed vocabulary below), in the order below, 5 at most. With fewer than 2 matches, the default list.
+2. **Up to 2 fit sentences** (`{themes}`), one per theme the posting asks for. Each sentence must be a fact backed by `profile.md`.
 
-## Cómo se elige
+## How the choice is made
 
-Sobre el texto en minúsculas (título + cuerpo; la oferta puede venir en inglés o español, las regex cubren ambos):
+On the lowercased text (title + body; the posting can be in English or Spanish, the regexes cover both):
 
-- Puntaje de un tema = `3` si matchea en el título + `min(coincidencias en el cuerpo, 3)`.
-- Califica con puntaje **>= 2**. Se toman los **2 mejores**; empate: el orden de la lista de abajo.
-- **0 temas** → bloque `generic`. **1 tema** → esa frase más `achievement`. **2 temas** → solo esas dos.
-- En `short`: la cláusula corta del mejor tema; sin tema, la de `generic`.
-- Sin texto de la oferta (no se pudo bajar): `generic`.
+- A theme's score = `3` if it matches in the title + `min(matches in the body, 3)`.
+- It qualifies with a score **>= 2**. The **best 2** are taken; ties follow the order of the list below.
+- **0 themes** → `generic` block. **1 theme** → that sentence plus `achievement`. **2 themes** → only those two.
+- In `short`: the short clause of the best theme; with no theme, the `generic` one.
+- With no posting text (it couldn't be downloaded): `generic`.
 
-## Temas (id :: regex)
+## Themes (id :: regex)
 
-El orden es la prioridad en empates. Las frases viven en `apply-en.md` y `apply-es.md`, bloques `## theme: <id>`.
+The order is the priority on ties. The sentences live in `apply-en.md` and `apply-es.md`, in `## theme: <id>` blocks.
 
 ```
 ai :: \bai\b|artificial intelligence|\bllms?\b|\bagent(s|ic)?\b|\bmcp\b|\brag\b|generative|machine learning|\bgpt\b|prompt|inteligencia artificial|\bia\b
@@ -34,9 +34,9 @@ product :: from scratch|greenfield|\b0[ -]to[ -]1\b|zero[ -]to[ -]one|early[- ]s
 frontend :: \breact\b(?!\s*native)|next\.?js|front-?end
 ```
 
-## Vocabulario de stack (Nombre :: regex)
+## Stack vocabulary (Name :: regex)
 
-Dejá acá **solo** lo que `profile.md` registra como usado por vos. El orden es el de salida.
+Leave here **only** what `profile.md` records as used by you. The order is the output order.
 
 ```
 TypeScript :: typescript
@@ -53,11 +53,11 @@ AWS :: \baws\b|amazon web services
 GCP :: \bgcp\b|google cloud
 ```
 
-Lista por defecto (cuando la oferta no da 2 coincidencias): `TypeScript, React, Next.js, Node.js and NestJS, on AWS and GCP` (ES: `TypeScript, React, Next.js, Node.js y NestJS, en AWS y GCP`).
+Default list (when the posting doesn't give 2 matches): `TypeScript, React, Next.js, Node.js and NestJS, on AWS and GCP` (ES: `TypeScript, React, Next.js, Node.js y NestJS, en AWS y GCP`).
 
-## Qué NO hace
+## What it does NOT do
 
-- No busca ni lee nada de la empresa fuera de la oferta.
-- No cita ni parafrasea el texto de la oferta.
-- No nombra una tecnología que no esté en tu vocabulario cerrado de `profile.md`.
-- No genera frases nuevas. Agregar un tema o una frase es editar este archivo y las plantillas `apply-en.md` / `apply-es.md`.
+- It doesn't look up or read anything about the company outside the posting.
+- It doesn't quote or paraphrase the posting text.
+- It doesn't name a technology that isn't in your closed vocabulary from `profile.md`.
+- It doesn't generate new sentences. Adding a theme or a sentence means editing this file and the `apply-en.md` / `apply-es.md` templates.

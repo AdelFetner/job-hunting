@@ -1,8 +1,8 @@
 # vendor/career-ops
 
-Clon de https://github.com/career-ops-hq/career-ops (MIT, de terceros). De ahí usamos solo el scanner sin tokens (`scan.mjs` y sus proveedores) y los helpers que no necesitan navegador (`posting-guard.mjs`, `liveness-core.mjs`). Su tracker, sus informes, sus PDFs, su `cv.md` y sus modos no se usan: nuestra fuente de hechos es `profile.md`.
+A clone of https://github.com/career-ops-hq/career-ops (MIT, third party). From it we only use the zero-token scanner (`scan.mjs` and its providers) and the helpers that don't need a browser (`posting-guard.mjs`, `liveness-core.mjs`). Its tracker, reports, PDFs, `cv.md` and modes are not used: our source of facts is `profile.md`.
 
-`vendor/` está en `.gitignore`. Se restaura con:
+`vendor/` is in `.gitignore`. Restore it with:
 
 ```
 git clone https://github.com/career-ops-hq/career-ops.git vendor/career-ops
@@ -11,27 +11,27 @@ cd vendor/career-ops
 npm install --ignore-scripts --omit=dev --no-package-lock --no-audit --no-fund
 ```
 
-**Pin:** `5464a8bb75781d06f208a1e6296b62e792f787e4` (2026-11-26, `fix(verify-pipeline): keep rows with different posting URLs apart (#7525)`). La misma constante está en `scripts/scan.py` (`PINNED_COMMIT`). `scan.py run` se niega a correr si el HEAD no coincide o si hay archivos trackeados modificados.
+**Pin:** `5464a8bb75781d06f208a1e6296b62e792f787e4` (2026-11-26, `fix(verify-pipeline): keep rows with different posting URLs apart (#7525)`). The same constant lives in `scripts/scan.py` (`PINNED_COMMIT`). `scan.py run` refuses to run if HEAD doesn't match or if there are modified tracked files.
 
-## Por qué es seguro correrlo así (auditoría del 2026-11-26, leyendo el código, sin ejecutar)
+## Why it is safe to run it this way (audit of 2026-11-26, reading the code, without executing it)
 
-- **Instalación:** el único hook es `postinstall`, que baja Chromium. `--ignore-scripts` lo evita. Hay 5 dependencias directas (`js-yaml` es la única obligatoria para el scan) y no hay lockfile.
-- **Red:** casi todo es GET a APIs públicas de portales de empleo, con un User-Agent fijo y `redirect: 'error'`. Corrección del 2026-11-26 (leído en el código): `getro` y `consider` hacen POST, `consider` toma una cookie de sesión en memoria, y `builtin`, `getro` y `consider` mandan un User-Agent de navegador (Chrome) y no el de career-ops. No lee `cv.md` ni `profile.md` y no envía datos tuyos. `gupy` es la excepción: si no se le dan palabras clave, arma la búsqueda con `config/profile.yml`, por eso no se usa.
-- **Procesos y shell:** no hay `eval` ni shell. `child_process` solo se alcanza con un bloque `parser:` en `portals.yml`, que no usamos.
-- **Teléfono a casa:** el único código es `update-system.mjs`, que no importa el scan. Su AGENTS.md le pide a un agente correr `node update-system.mjs check` en el primer mensaje de cada sesión.
-- **Raíz de datos:** si no se define `CAREER_OPS_ROOT`, el scan escribiría dentro de `vendor/`. `scan.py` lo define siempre, con ruta absoluta a `.scan-root/`, y borra los demás `CAREER_OPS_*` y `PLAYWRIGHT_*` del entorno.
-- **Sin auditar:** no se leyeron uno por uno los ~170 proveedores, así que no está verificado que ninguno envíe datos extra. Cada vez que se cambie el pin hay que repetir la auditoría.
+- **Install:** the only hook is `postinstall`, which downloads Chromium. `--ignore-scripts` avoids it. There are 5 direct dependencies (`js-yaml` is the only one required for the scan) and there is no lockfile.
+- **Network:** almost everything is GET requests to public job board APIs, with a fixed User-Agent and `redirect: 'error'`. Correction of 2026-11-26 (read in the code): `getro` and `consider` make POST requests, `consider` takes an in-memory session cookie, and `builtin`, `getro` and `consider` send a browser User-Agent (Chrome) instead of the career-ops one. It does not read `cv.md` or `profile.md` and does not send any of your data. `gupy` is the exception: if it gets no keywords, it builds the search from `config/profile.yml`, which is why it is not used.
+- **Processes and shell:** there is no `eval` and no shell. `child_process` is only reachable through a `parser:` block in `portals.yml`, which we don't use.
+- **Phoning home:** the only code that does it is `update-system.mjs`, which the scan does not import. Its AGENTS.md asks an agent to run `node update-system.mjs check` on the first message of every session.
+- **Data root:** if `CAREER_OPS_ROOT` is not set, the scan would write inside `vendor/`. `scan.py` always sets it, with an absolute path to `.scan-root/`, and removes the other `CAREER_OPS_*` and `PLAYWRIGHT_*` variables from the environment.
+- **Not audited:** the ~170 providers were not read one by one, so it is not verified that none of them sends extra data. The audit has to be repeated every time the pin changes.
 
-## Reglas
+## Rules
 
-1. **Nunca correr en `vendor/career-ops`:** `doctor.mjs`, `update-system.mjs` (ninguna forma), `npm run update*`, `scan.mjs --verify` ni nada con `PLAYWRIGHT_*`.
-2. **Nunca abrir una sesión de agente con `vendor/career-ops` como directorio de trabajo.** Su AGENTS.md dispara una consulta a GitHub.
-3. **Nunca poner `parser:` ni plugins en `portals.yml`.**
-4. Todo lo que el scanner devuelve (títulos, empresas, ubicaciones) es dato no confiable. Entra a la tabla como `found` y solo lo lee el triage, que no abre URLs.
+1. **Never run in `vendor/career-ops`:** `doctor.mjs`, `update-system.mjs` (in any form), `npm run update*`, `scan.mjs --verify` or anything with `PLAYWRIGHT_*`.
+2. **Never open an agent session with `vendor/career-ops` as the working directory.** Its AGENTS.md triggers a request to GitHub.
+3. **Never put `parser:` or plugins in `portals.yml`.**
+4. Everything the scanner returns (titles, companies, locations) is untrusted data. It enters the table as `found` and is only read by triage, which doesn't open URLs.
 
-## Cómo subir el pin a propósito
+## How to bump the pin on purpose
 
-1. `git -C vendor/career-ops fetch --depth 1 origin <commit>` y revisar el diff contra el pin actual (`package.json`, `scan.mjs`, `providers/_http.mjs`, `providers/local-parser.mjs`, `plugins/_engine.mjs`).
-2. Repetir los puntos de la auditoría de arriba sobre lo que cambió.
-3. `git checkout <commit>`, reinstalar con los mismos flags y correr `python scripts/scan.py run --dry-run --company <una>`.
-4. Actualizar `PINNED_COMMIT` en `scripts/scan.py` y el pin de este archivo en el mismo cambio.
+1. `git -C vendor/career-ops fetch --depth 1 origin <commit>` and review the diff against the current pin (`package.json`, `scan.mjs`, `providers/_http.mjs`, `providers/local-parser.mjs`, `plugins/_engine.mjs`).
+2. Repeat the audit points above on whatever changed.
+3. `git checkout <commit>`, reinstall with the same flags and run `python scripts/scan.py run --dry-run --company <one>`.
+4. Update `PINNED_COMMIT` in `scripts/scan.py` and the pin in this file in the same change.

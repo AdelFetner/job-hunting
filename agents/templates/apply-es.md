@@ -1,10 +1,10 @@
-STATUS: TEMPLATE — EDITÁ CON TUS PROPIOS HECHOS Y APROBÁ ANTES DE USAR CON send.py
+STATUS: TEMPLATE — EDIT WITH YOUR OWN FACTS AND APPROVE BEFORE USING WITH send.py
 
-# Plantilla de nota de postulación, español
+# Application note template, Spanish
 
-La usa `scripts/send.py` cuando la oferta está en español. `{company}` y `{role}` los completa el sender. `{stack}` y `{themes}` se eligen de la oferta con regex, sin modelo: los disparadores y las reglas de selección están en `apply-themes.md`.
+Used by `scripts/send.py` when the posting is in Spanish, so the note itself stays in Spanish. `{company}` and `{role}` are filled by the sender. `{stack}` and `{themes}` are chosen from the posting by regex, with no model: see `apply-themes.md` for the triggers and selection rules.
 
-**Antes de usar `send.py` en serio:** reemplazá el texto de ejemplo de abajo con hechos respaldados por tu propio `profile.md` (todo pasa por `scripts/factcheck.py`).
+**Before using `send.py` for real:** replace the example text below with facts backed by your own `profile.md` (every claim is gated by `scripts/factcheck.py`).
 
 ## standard
 
